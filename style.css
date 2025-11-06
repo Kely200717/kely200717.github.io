@@ -1,0 +1,198 @@
+:root {
+    --primary-color: #0512ab;
+    --primary-alpha: rgba(5, 18, 139, 0.9);
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+    --border-radius: 20px;
+    --border-color: #FFD700;
+    --border-hover: #FFA500;
+    --gap: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url("https://wallpapers.com/images/featured/fondos-de-linux-8mcntjznj5v7qf4a.jpg");
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+header {
+    background: linear-gradient(135deg, var(--primary-alpha) 0%, rgba(20, 27, 119, 0.9) 100%);
+    padding: 40px 20px;
+    text-align: center;
+    color: #ffffff;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+    border: 4px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.parent {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(6, minmax(150px, 1fr));
+    gap: var(--gap);
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.div1, .div2, .div3, .div4, .div5 {
+    border-radius: var(--border-radius);
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+    padding: 30px;
+    transition: var(--transition);
+    border: 4px solid var(--border-color);
+    overflow: hidden;
+    position: relative;
+}
+
+.div1:hover, .div2:hover, .div3:hover, 
+.div4:hover, .div5:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+    background: rgba(255, 255, 255, 0.95);
+    border-color: var(--border-hover);
+}
+
+.div1 {
+    grid-column: span 4;
+    grid-row: span 4;
+}
+
+.div2 {
+    grid-column: 5;
+    grid-row: span 6;
+}
+
+.div3 {
+    grid-column: span 2;
+    grid-row: span 2;
+   
+}
+
+.div4 {
+    grid-column: 3 / span 2;
+    grid-row: 5 / span 2;
+}
+
+.div5 {
+   grid-column: span 6;
+    grid-row: span 4;
+}
+
+
+
+@media (max-width: 1024px) {
+    .parent {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: auto;
+    }
+    
+    .div1, .div2, .div3, .div4, .div5 {
+        grid-column: span 3 !important;
+        grid-row: span 1 !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .parent {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 12px;
+    }
+    
+    header {
+        padding: 30px 15px;
+    }
+    
+    .div1, .div2, .div3, .div4, .div5 {
+        padding: 20px;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.div1, .div2, .div3, .div4, .div5 {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.div1 { animation-delay: 0.1s; }
+.div2 { animation-delay: 0.2s; }
+.div3 { animation-delay: 0.3s; }
+.div4 { animation-delay: 0.4s; }
+.div5 { animation-delay: 0.5s; }
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0513abb4 0%, #4834d4 50%, #6c5ce7 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    width: 100%;
+    margin-top: auto;
+    border-top: 4px solid var(--border-color);
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de brillo animado (opcional) */
+footer::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+footer p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+}
